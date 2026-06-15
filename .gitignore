@@ -1,0 +1,9 @@
+passivbot_cpp
+compile_commands.json
+backtests
+CMakeCache.txt
+optimize_results
+caches
+candles
+cmake_install.cmake
+build

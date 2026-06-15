@@ -1,0 +1,114 @@
+{
+    "backtest": {
+        "candle_interval_minutes": 1,
+        "exchanges": ["binance"],
+        "maker_fee_override": 0.0002,
+        "start_date": "2025-01-01",
+        "end_date": "now",
+        "starting_balance": 100000,
+        "btc_collateral_cap": 0.7,
+        "filter_by_min_effective_cost": false,
+        "dynamic_wel_by_tradability": true,
+        "global_warmup_bars": 1440
+    },
+    "bot": {
+        "long": {
+            "close_grid_markup_end": 0.00581,
+            "close_grid_markup_start": 0.0014,
+            "close_grid_qty_pct": 0.634,
+            "close_trailing_grid_ratio": -0.396,
+            "close_trailing_qty_pct": 0.951,
+            "close_trailing_retracement_pct": 0.0128,
+            "close_trailing_threshold_pct": 0.0349,
+            "ema_span_0": 968.0,
+            "ema_span_1": 1070.0,
+            "entry_grid_double_down_factor": 2.97,
+            "entry_grid_spacing_pct": 0.0277,
+            "entry_grid_spacing_volatility_weight": 23.9,
+            "entry_grid_spacing_we_weight": 3.58,
+            "entry_initial_ema_dist": 0.0029,
+            "entry_initial_qty_pct": 0.0136,
+            "entry_trailing_double_down_factor": 0.348,
+            "entry_trailing_grid_ratio": -0.485,
+            "entry_trailing_retracement_pct": 0.00603,
+            "entry_trailing_retracement_volatility_weight": 37.9,
+            "entry_trailing_retracement_we_weight": 17.1,
+            "entry_trailing_threshold_pct": 0.0174,
+            "entry_trailing_threshold_volatility_weight": 55.1,
+            "entry_trailing_threshold_we_weight": 1.78,
+            "entry_volatility_ema_span_hours": 1600.0,
+            "filter_volatility_ema_span": 101.0,
+            "filter_volume_drop_pct": 0.884,
+            "filter_volume_ema_span": 1660.0,
+            "n_positions": 4,
+            "risk_twel_enforcer_threshold": 0.99,
+            "risk_we_excess_allowance_pct": 1.64,
+            "risk_wel_enforcer_threshold": 0.99,
+            "total_wallet_exposure_limit": 1,
+            "unstuck_close_pct": 0.00936,
+            "unstuck_ema_dist": -0.064,
+            "unstuck_loss_allowance_pct": 0.00523,
+            "unstuck_threshold": 0.833
+        },
+        "short": {
+            "n_positions": 0,
+            "total_wallet_exposure_limit": 0
+        }
+    },
+    "live": {
+        "approved_coins": {
+            "long": ["DOGE","XRP","ADA","SOL"]
+        }
+    },
+    "optimize": {
+        "bounds": {
+            "long_ema_span_0": [200, 1440, 5],
+            "long_ema_span_1": [200, 1440, 5],
+            "long_entry_grid_spacing_pct": [0.01, 0.04, 0.001],
+            "long_entry_grid_spacing_volatility_weight": [1, 40, 0.1],
+            "long_entry_grid_spacing_we_weight": [0, 5, 0.01],
+            "long_entry_grid_double_down_factor": [0.5, 1.5, 0.01],
+            "long_entry_initial_qty_pct": [0.01, 0.03, 0.001],
+            "long_entry_initial_ema_dist": [-0.01, 0.01, 0.0001],
+            "long_entry_trailing_threshold_pct": [0.001, 0.015, 0.001],
+            "long_entry_trailing_threshold_volatility_weight": [1, 40, 0.1],
+            "long_entry_trailing_threshold_we_weight": [0, 5, 0.01],
+            "long_entry_trailing_retracement_pct": [0.001, 0.015, 0.001],
+            "long_entry_trailing_retracement_volatility_weight": [1, 40, 0.1],
+            "long_entry_trailing_retracement_we_weight": [0, 5, 0.01],
+            "long_entry_trailing_grid_ratio": [-0.8, -0.2, 0.01],
+            "long_entry_trailing_double_down_factor": [0.5, 1.5, 0.01],
+            "long_entry_volatility_ema_span_hours": [672, 2016, 1],
+            "long_close_grid_markup_start": [0.0015, 0.012, 0.0005],
+            "long_close_grid_markup_end": [-0.1, 0.012, 0.001],
+            "long_close_grid_qty_pct": [0.05, 1, 0.01],
+            "long_close_trailing_grid_ratio": [-1, 1, 0.01],
+            "long_close_trailing_qty_pct": [0.05, 1, 0.01],
+            "long_close_trailing_retracement_pct": [0.001, 0.015, 0.001],
+            "long_close_trailing_threshold_pct": [0.001, 0.015, 0.001],
+            "long_filter_volume_ema_span": [360, 2880, 10],
+            "long_filter_volume_drop_pct": [0.4, 1, 0.01],
+            "long_filter_volatility_ema_span": [10, 720, 1],
+            "long_risk_wel_enforcer_threshold": [0.95, 1.01, 0.001],
+            "long_risk_twel_enforcer_threshold": [0.95, 1.01, 0.001],
+            "long_risk_we_excess_allowance_pct": [0, 0.3, 0.01],
+            "long_unstuck_threshold": [0.4, 0.9, 0.001],
+            "long_unstuck_ema_dist": [-0.2, 0.005, 0.0001],
+            "long_unstuck_close_pct": [0.005, 0.12, 0.001],
+            "long_unstuck_loss_allowance_pct": [0.00001, 0.025, 0.00001],
+            "long_n_positions": [4, 4],
+            "long_total_wallet_exposure_limit": [1, 1],
+            "short_n_positions": [0, 0],
+            "short_total_wallet_exposure_limit": [0, 0]
+        },
+        "iters": 500,
+        "n_cpus": 2,
+        "scoring": [
+            {"metric": "adg_strategy_eq", "goal": "max"},
+            {"metric": "loss_profit_ratio", "goal": "min"}
+        ],
+        "limits": [
+            {"metric": "drawdown_worst_strategy_eq", "penalize_if": "greater_than", "value": 0.8}
+        ]
+    }
+}
